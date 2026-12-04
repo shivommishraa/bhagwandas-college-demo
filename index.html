@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bhagwan Das Inter College, Raebareli | Vidya · Character · Service</title>
+<meta name="description" content="Bhagwan Das Inter College, Raebareli — a U.P. Board affiliated intermediate college offering quality education in Science, Commerce and Arts since 1978." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237a1128'/><text x='50' y='68' font-family='Georgia' font-size='46' font-weight='bold' fill='%23e6c877' text-anchor='middle'>BD</text></svg>" />
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+const ICONS = {
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  mail: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>',
+  pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  flask: '<path d="M9 3h6"/><path d="M10 3v6.4L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-8.6V3"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/>',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+  bus: '<path d="M4 17V7a2 2 0 0 1 2-2h8v12H4z"/><path d="M14 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+  monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+  check: '<path d="M20 6L9 17l-5-5"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  menu: '<path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/>',
+  close: '<path d="M18 6L6 18"/><path d="M6 6l12 12"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
+  cap: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/>',
+  trophy: '<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',
+  fb: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  yt: '<path d="M22 12s0-3.5-.4-5.2a2.6 2.6 0 0 0-1.8-1.8C18 4.6 12 4.6 12 4.6s-6 0-7.8.4a2.6 2.6 0 0 0-1.8 1.8C2 8.5 2 12 2 12s0 3.5.4 5.2a2.6 2.6 0 0 0 1.8 1.8c1.8.4 7.8.4 7.8.4s6 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15.5 22 12 22 12z"/><path d="M10 9l5 3-5 3z"/>',
+  ig: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
+  whatsapp: '<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c0 3 2 5 5 5"/>'
+};
+
+function Icon({ name }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+         strokeLinecap="round" strokeLinejoin="round"
+         dangerouslySetInnerHTML={{ __html: ICONS[name] || '' }} />
+  );
+}
+
+/* =========================================================
+   COLLEGE DATA  (demo content — replace with real details)
+   ========================================================= */
+const COLLEGE = {
+  name: "Bhagwan Das Inter College",
+  short: "BDIC",
+  city: "Raebareli, Uttar Pradesh",
+  hindi: "भगवान दास इण्टर कॉलेज, रायबरेली",
+  phone: "+91 89530 00895",
+  phoneRaw: "8953000895",
+  email: "info@bdicraebareli.in",
+  address: "Bhagwan Das Inter College, Raebareli, Uttar Pradesh — 229001",
+  established: "1978",
+  board: "U.P. Board (UPMSP)"
+};
+
+const NAV = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "academics", label: "Academics" },
+  { id: "facilities", label: "Facilities" },
+  { id: "faculty", label: "Faculty" },
+  { id: "gallery", label: "Gallery" },
+  { id: "notices", label: "Notices" },
+  { id: "contact", label: "Contact" }
+];
+
+const STATS = [
+  { value: "1,240+", label: "Students Enrolled" },
+  { value: "46", label: "Years of Service" },
+  { value: "48+", label: "Expert Faculty" },
+  { value: "96%", label: "Board Results" }
+];
+
+const NOTICES = [
+  { day: "02", month: "Dec", title: "Half-Yearly Examination Time Table Released", desc: "Classes 6 to 12 — examinations begin 15 December 2026.", tag: "Exam", isNew: true },
+  { day: "28", month: "Nov", title: "Admission Open for Session 2027–28", desc: "Forms available at the college office from 9:00 AM to 3:00 PM.", tag: "Admission", isNew: true },
+  { day: "21", month: "Nov", title: "Annual Sports Meet — Registration", desc: "Inter-house athletics, kabaddi and kho-kho trials on 10 December.", tag: "Sports", isNew: false },
+  { day: "15", month: "Nov", title: "Scholarship Forms (UP Scholarship)", desc: "Submit completed forms with documents to the office by 20 December.", tag: "Scholarship", isNew: false },
+  { day: "08", month: "Nov", title: "Parent–Teacher Meeting", desc: "PTM for all classes on 24 November, 10:00 AM onwards.", tag: "Meeting", isNew: false },
+  { day: "31", month: "Oct", title: "Science Exhibition — 'Vigyan Utsav'", desc: "Winners felicitated; project list available at the science lab.", tag: "Event", isNew: false }
+];
+
+const FACULTY = [
+  { name: "Dr. R. K. Verma", role: "Principal", sub: "M.A., Ph.D. Education", initials: "RV" },
+  { name: "Sri Mohan Lal Yadav", role: "Vice Principal", sub: "M.Sc. Physics", initials: "MY" },
+  { name: "Smt. Anita Srivastava", role: "Head — Commerce", sub: "M.Com., B.Ed.", initials: "AS" },
+  { name: "Sri Dinesh Kumar", role: "Head — Mathematics", sub: "M.Sc. Mathematics", initials: "DK" },
+  { name: "Smt. Sunita Pandey", role: "Department of Hindi", sub: "M.A. Hindi, B.Ed.", initials: "SP" },
+  { name: "Sri Awdhesh Singh", role: "Department of Chemistry", sub: "M.Sc. Chemistry", initials: "AS" },
+  { name: "Sri Pankaj Tripathi", role: "Department of English", sub: "M.A. English, B.Ed.", initials: "PT" },
+  { name: "Smt. Rekha Gupta", role: "Department of Biology", sub: "M.Sc. Botany", initials: "RG" }
+];
+
+const TOPPERS = [
+  { rank: "01", name: "Anjali Yadav", cls: "Class 12 — Science", score: "94.2%" },
+  { rank: "02", name: "Shivansh Tripathi", cls: "Class 12 — Commerce", score: "92.6%" },
+  { rank: "03", name: "Priya Verma", cls: "Class 12 — Arts", score: "91.0%" },
+  { rank: "04", name: "Mohd. Arman Khan", cls: "Class 10 — High School", score: "89.8%" }
+];
+
+const FACILITIES = [
+  { icon: "flask", title: "Science Laboratories", desc: "Separate Physics, Chemistry and Biology labs equipped for hands-on practical work." },
+  { icon: "monitor", title: "Computer Lab", desc: "Digital learning with internet-enabled systems and basic coding training." },
+  { icon: "book", title: "Library & Reading Room", desc: "Over 8,000 books, reference material and daily newspapers." },
+  { icon: "trophy", title: "Sports Ground", desc: "Cricket, kabaddi, kho-kho and athletics with annual inter-house meets." },
+  { icon: "bus", title: "Transport Facility", desc: "Safe school buses covering major routes across Raebareli city." },
+  { icon: "shield", title: "Safe Campus", desc: "CCTV-monitored premises, clean drinking water and separate washrooms." },
+  { icon: "heart", title: "Health & First Aid", desc: "First-aid room with periodic health check-up camps for students." },
+  { icon: "music", title: "Cultural Activities", desc: "Music, debate, painting and annual cultural fest for all-round growth." }
+];
+
+const GALLERY = [
+  { src: "img/campus.jpg", cap: "Main building & campus lawn" },
+  { src: "img/classroom.jpg", cap: "Classroom sessions" },
+  { src: "img/lab.jpg", cap: "Science laboratory" },
+  { src: "img/library.jpg", cap: "Library & reading room" },
+  { src: "img/sports.jpg", cap: "Annual sports meet" },
+  { src: "img/principal.jpg", cap: "Principal's office" }
+];
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+const go = (page) => {
+  window.location.hash = "#/" + page;
+  window.scrollTo({ top: 0, behavior: "instant" });
+};
+
+function useRoute() {
+  const read = () => {
+    const h = (window.location.hash || "").replace(/^#\/?/, "");
+    return NAV.some((n) => n.id === h) || h === "admission" ? h || "home" : "home";
+  };
+  const [route, setRoute] = useState(read);
+  useEffect(() => {
+    const onHash = () => setRoute(read());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  return route;
+}
+
+/* =========================================================
+   SHARED UI
+   ========================================================= */
+function Topbar() {
+  return (
+    <div className="topbar">
+      <div className="wrap">
+        <div className="topbar-left">
+          <a href="tel:+918953000895"><Icon name="phone" /> {COLLEGE.phone}</a>
+          <a href={"mailto:" + COLLEGE.email}><Icon name="mail" /> {COLLEGE.email}</a>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 7, opacity: .85 }}>
+            <Icon name="pin" /> Raebareli, U.P.
+          </span>
+        </div>
+        <div className="topbar-right">
+          <span className="dot-live" /> Admissions Open 2027–28
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NavBar({ route }) {
+  const [open, setOpen] = useState(false);
+  const pick = (id) => { go(id); setOpen(false); };
+  return (
+    <header className="nav">
+      <div className="wrap">
+        <a href="#/home" className="brand" onClick={(e) => { e.preventDefault(); pick("home"); }}>
+          <div className="brand-mark">BD</div>
+          <div className="brand-text">
+            <strong>Bhagwan Das Inter College</strong>
+            <span>Raebareli · Est. {COLLEGE.established}</span>
+          </div>
+        </a>
+
+        <nav className="menu">
+          {NAV.map((n) => (
+            <button key={n.id} className={route === n.id ? "active" : ""} onClick={() => pick(n.id)}>
+              {n.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="nav-cta">
+          <button className="btn btn-primary" onClick={() => pick("admission")}>
+            Apply Now <Icon name="arrow" />
+          </button>
+          <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu">
+            <Icon name={open ? "close" : "menu"} />
+          </button>
+        </div>
+      </div>
+
+      <div className={"mobile-menu" + (open ? " open" : "")}>
+        {NAV.map((n) => (
+          <button key={n.id} className={route === n.id ? "active" : ""} onClick={() => pick(n.id)}>
+            {n.label}
+          </button>
+        ))}
+        <button className={route === "admission" ? "active" : ""} onClick={() => pick("admission")}>
+          Admission Enquiry
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function SectionHead({ eyebrow, title, text, center }) {
+  return (
+    <div className={"section-head" + (center ? " center" : "")}>
+      {eyebrow && <div className="eyebrow">{eyebrow}</div>}
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+  );
+}
+
+function PageHero({ crumb, title, text }) {
+  return (
+    <div className="page-hero">
+      <div className="wrap">
+        <div className="crumb">{crumb}</div>
+        <h1>{title}</h1>
+        <p>{text}</p>
+      </div>
+    </div>
+  );
+}
+
+function CtaBand() {
+  return (
+    <section className="section tight">
+      <div className="wrap">
+        <div className="cta-band">
+          <div>
+            <h2>Admissions Open for 2027–28</h2>
+            <p>Give your child a strong foundation in Science, Commerce or Arts. Limited seats available across all classes.</p>
+          </div>
+          <div className="cta-actions">
+            <button className="btn btn-gold" onClick={() => go("admission")}>Apply for Admission <Icon name="arrow" /></button>
+            <a className="btn btn-ghost" href="tel:+918953000895"><Icon name="phone" /> Call the Office</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <div className="brand">
+              <div className="brand-mark">BD</div>
+              <div className="brand-text">
+                <strong>Bhagwan Das Inter College</strong>
+                <span>Raebareli, Uttar Pradesh</span>
+              </div>
+            </div>
+            <p>A U.P. Board affiliated intermediate college nurturing knowledge, character and service since {COLLEGE.established}.</p>
+            <div className="social">
+              <a href="#/contact" aria-label="Facebook"><Icon name="fb" /></a>
+              <a href="#/contact" aria-label="YouTube"><Icon name="yt" /></a>
+              <a href="#/contact" aria-label="Instagram"><Icon name="ig" /></a>
+              <a href={"https://wa.me/91" + COLLEGE.phoneRaw} aria-label="WhatsApp"><Icon name="whatsapp" /></a>
+            </div>
+          </div>
+
+          <div>
+            <h4>Quick Links</h4>
+            <ul>
+              {NAV.slice(0, 5).map((n) => (
+                <li key={n.id}><a href={"#/" + n.id}>{n.label}</a></li>
+              ))}
+              <li><a href="#/admission">Admission Enquiry</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Information</h4>
+            <ul>
+              <li><a href="#/notices">Notice Board</a></li>
+              <li><a href="#/academics">Fee Structure</a></li>
+              <li><a href="#/academics">Examination Pattern</a></li>
+              <li><a href="#/facilities">Facilities</a></li>
+              <li><a href="#/gallery">Photo Gallery</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Reach Us</h4>
+            <ul>
+              <li>{COLLEGE.address}</li>
+              <li><a href="tel:+918953000895">{COLLEGE.phone}</a></li>
+              <li><a href={"mailto:" + COLLEGE.email}>{COLLEGE.email}</a></li>
+              <li>Office Hours: 9:00 AM – 3:00 PM (Mon–Sat)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Bhagwan Das Inter College, Raebareli. All rights reserved.</span>
+          <span>Designed &amp; developed by <strong>SSG IT Solution</strong> · <a href="tel:8953000895" style={{ color: "inherit" }}>8953000895</a></span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function Fab() {
+  return (
+    <a className="fab" href={"https://wa.me/91" + COLLEGE.phoneRaw} target="_blank" rel="noreferrer">
+      <Icon name="whatsapp" /> Chat with us
+    </a>
+  );
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+function Home() {
+  return (
+    <main>
+      <section className="hero">
+        <img className="hero-img" src="img/campus.jpg" alt="Bhagwan Das Inter College campus" />
+        <div className="wrap">
+          <div className="hero-badge rise">U.P. Board Affiliated · Classes 6 to 12</div>
+          <h1 className="rise rise-2">Where Knowledge Meets <em>Character</em></h1>
+          <p className="lead rise rise-3">
+            Bhagwan Das Inter College, Raebareli has been shaping confident, disciplined and
+            curious young minds since {COLLEGE.established} — with Science, Commerce and Arts
+            streams taught by dedicated faculty.
+          </p>
+          <div className="hero-actions rise rise-4">
+            <button className="btn btn-gold" onClick={() => go("admission")}>Admission Enquiry <Icon name="arrow" /></button>
+            <button className="btn btn-ghost" onClick={() => go("about")}>About the College</button>
+          </div>
+          <div className="hero-hindi rise rise-4">
+            {COLLEGE.hindi}
+            <span>Vidya Dadati Vinayam</span>
+          </div>
+        </div>
+      </section>
+
+      <div className="stats">
+        <div className="wrap">
+          <div className="stats-grid">
+            {STATS.map((s) => (
+              <div className="stat" key={s.label}>
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Welcome */}
+      <section className="section">
+        <div className="wrap">
+          <div className="split">
+            <div className="split-img">
+              <img src="img/classroom.jpg" alt="Classroom at Bhagwan Das Inter College" />
+              <div className="img-tag">
+                Learning with care
+                <small>Small batches · Personal attention</small>
+              </div>
+            </div>
+            <div>
+              <SectionHead
+                eyebrow="Welcome to BDIC"
+                title="A legacy of learning in the heart of Raebareli"
+                text="For more than four decades our college has been the first choice for families who value discipline, values and academic honesty."
+              />
+              <ul className="feature-list">
+                <li>
+                  <span className="tick"><Icon name="check" /></span>
+                  <div><strong>Board-focused teaching</strong><span>Complete U.P. Board syllabus with regular tests and revision.</span></div>
+                </li>
+                <li>
+                  <span className="tick"><Icon name="check" /></span>
+                  <div><strong>Science, Commerce &amp; Arts</strong><span>Streams guided by experienced subject heads.</span></div>
+                </li>
+                <li>
+                  <span className="tick"><Icon name="check" /></span>
+                  <div><strong>Values first</strong><span>Discipline, respect and community service built into daily life.</span></div>
+                </li>
+              </ul>
+              <button className="btn btn-outline" onClick={() => go("about")}>Read our story <Icon name="arrow" /></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Principal */}
+      <section className="section cream-dark">
+        <div className="wrap">
+          <div className="principal-card">
+            <img src="img/principal.jpg" alt="Principal of Bhagwan Das Inter College" />
+            <div>
+              <div className="eyebrow">Principal's Message</div>
+              <blockquote>
+                “Education is not only about marks on a report card. It is about teaching a child
+                to think clearly, speak honestly and serve the society they belong to. At BDIC we
+                work on all three — every single day.”
+              </blockquote>
+              <div className="principal-name">
+                <strong>Dr. R. K. Verma</strong>
+                <span>Principal, Bhagwan Das Inter College, Raebareli</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Academics */}
+      <section className="section alt">
+        <div className="wrap">
+          <SectionHead center eyebrow="Academics" title="Programmes we offer"
+            text="From junior classes to intermediate, every stage has a clear academic plan and a caring mentor." />
+          <div className="grid grid-3">
+            <div className="card acc">
+              <div className="num">01</div>
+              <div className="icon"><Icon name="book" /></div>
+              <h3>Junior Section</h3>
+              <p>Classes 6 to 8 — strong foundation in Hindi, English, Mathematics, Science and Social Science.</p>
+              <div className="stream-tags"><span className="tag">Class 6–8</span><span className="tag gold">Foundation</span></div>
+            </div>
+            <div className="card acc">
+              <div className="num">02</div>
+              <div className="icon"><Icon name="cap" /></div>
+              <h3>High School</h3>
+              <p>Classes 9 and 10 preparing students for the U.P. Board examination with weekly assessments.</p>
+              <div className="stream-tags"><span className="tag">Class 9–10</span><span className="tag gold">U.P. Board</span></div>
+            </div>
+            <div className="card acc">
+              <div className="num">03</div>
+              <div className="icon"><Icon name="award" /></div>
+              <h3>Intermediate</h3>
+              <p>Classes 11 and 12 in Science, Commerce and Arts streams with career guidance sessions.</p>
+              <div className="stream-tags"><span className="tag">Science</span><span className="tag">Commerce</span><span className="tag">Arts</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Facilities preview */}
+      <section className="section">
+        <div className="wrap">
+          <SectionHead center eyebrow="Campus Life" title="Facilities that support every student"
+            text="A clean, safe and well-equipped campus so that learning never has to stop at the classroom door." />
+          <div className="grid grid-4">
+            {FACILITIES.slice(0, 4).map((f) => (
+              <div className="card" key={f.title}>
+                <div className="icon"><Icon name={f.icon} /></div>
+                <h3>{f.title}</h3>
+                <p>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div style={{ textAlign: "center", marginTop: 34 }}>
+            <button className="btn btn-outline" onClick={() => go("facilities")}>See all facilities <Icon name="arrow" /></button>
+          </div>
+        </div>
+      </section>
+
+      {/* Toppers + notices */}
+      <section className="section alt">
+        <div className="wrap">
+          <div className="grid grid-2" style={{ gap: 54 }}>
+            <div>
+              <SectionHead eyebrow="Results" title="Our board toppers" />
+              <div className="grid" style={{ gap: 12 }}>
+                {TOPPERS.map((t) => (
+                  <div className="topper" key={t.name}>
+                    <div className="rank">{t.rank}</div>
+                    <div>
+                      <strong>{t.name}</strong>
+                      <span>{t.cls}</span>
+                    </div>
+                    <div className="score">{t.score}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <SectionHead eyebrow="Notice Board" title="Latest updates" />
+              <div className="notice-list">
+                {NOTICES.slice(0, 4).map((n) => (
+                  <div className="notice" key={n.title}>
+                    <div className="notice-date"><strong>{n.day}</strong><span>{n.month}</span></div>
+                    <div className="notice-body">
+                      <strong>{n.title}</strong>
+                      <span>{n.desc}</span>
+                    </div>
+                    {n.isNew && <span className="pill new">New</span>}
+                  </div>
+                ))}
+              </div>
+              <div style={{ marginTop: 18 }}>
+                <button className="btn btn-outline" onClick={() => go("notices")}>All notices <Icon name="arrow" /></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </main>
+  );
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+function About() {
+  return (
+    <main>
+      <PageHero crumb="Home / About" title="About the College"
+        text="A trusted name in Raebareli education — built on discipline, dedication and the belief that every child deserves a fair chance." />
+
+      <section className="section">
+        <div className="wrap">
+          <div className="split">
+            <div>
+              <SectionHead eyebrow="Our Story" title="Forty-six years of building futures"
+                text="Established in 1978, Bhagwan Das Inter College began as a small institution with a simple promise: quality education should be within reach of every family in Raebareli." />
+              <p style={{ color: "var(--muted)" }}>
+                Today the college serves over 1,240 students from classes 6 to 12, affiliated to the
+                Uttar Pradesh Board of High School and Intermediate Education. Our classrooms are
+                supported by science laboratories, a computer lab, a library and a dedicated faculty
+                of 48 teachers.
+              </p>
+              <p style={{ color: "var(--muted)" }}>
+                What has not changed is the philosophy — that education must build character along
+                with knowledge. Morning assemblies, discipline, community service and honest
+                examination practices remain at the heart of life at BDIC.
+              </p>
+            </div>
+            <div className="split-img">
+              <img src="img/library.jpg" alt="Library at the college" />
+              <div className="img-tag">Library &amp; reading room<small>8,000+ books and journals</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="wrap">
+          <SectionHead center eyebrow="What we stand for" title="Mission, Vision &amp; Values" />
+          <div className="grid grid-3">
+            <div className="card">
+              <div className="icon"><Icon name="globe" /></div>
+              <h3>Our Vision</h3>
+              <p>To be a centre of academic excellence where students from every background can learn, grow and lead with confidence.</p>
+            </div>
+            <div className="card">
+              <div className="icon"><Icon name="cap" /></div>
+              <h3>Our Mission</h3>
+              <p>To deliver the U.P. Board curriculum with care, supported by modern facilities, mentoring and regular assessment.</p>
+            </div>
+            <div className="card">
+              <div className="icon"><Icon name="heart" /></div>
+              <h3>Our Values</h3>
+              <p>Discipline, honesty, respect for elders, hard work and service to society — taught by example, not just by words.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <SectionHead center eyebrow="Milestones" title="A journey worth remembering" />
+          <div className="grid grid-4">
+            {[
+              { y: "1978", t: "College founded", d: "Opened with three classrooms and 60 students." },
+              { y: "1996", t: "Science stream added", d: "Physics, Chemistry and Biology labs established." },
+              { y: "2011", t: "New building block", d: "Modern classrooms and computer lab inaugurated." },
+              { y: "2024", t: "Digital classrooms", d: "Smart boards introduced in senior sections." }
+            ].map((m) => (
+              <div className="card" key={m.y}>
+                <div className="num">{m.y.slice(2)}</div>
+                <div className="icon"><Icon name="clock" /></div>
+                <h3>{m.y} — {m.t}</h3>
+                <p>{m.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </main>
+  );
+}
+
+/* =========================================================
+   ACADEMICS
+   ========================================================= */
+function Academics() {
+  const rows = [
+    ["Class 6–8", "Foundation", "Hindi, English, Maths, Science, Social Science, Computer", "Annual + half-yearly"],
+    ["Class 9–10", "High School", "Hindi, English, Maths, Science, Social Science", "U.P. Board + unit tests"],
+    ["Class 11–12 (Science)", "Intermediate", "Physics, Chemistry, Biology / Maths, English, Hindi", "U.P. Board + practicals"],
+    ["Class 11–12 (Commerce)", "Intermediate", "Accountancy, Business Studies, Economics, English, Hindi", "U.P. Board"],
+    ["Class 11–12 (Arts)", "Intermediate", "History, Civics, Geography, Sociology, English, Hindi", "U.P. Board"]
+  ];
+  return (
+    <main>
+      <PageHero crumb="Home / Academics" title="Academics"
+        text="A structured academic calendar, regular assessment and a mentor for every class — from foundation years to intermediate." />
+
+      <section className="section">
+        <div className="wrap">
+          <SectionHead eyebrow="Curriculum" title="Classes and streams"
+            text="All courses follow the syllabus prescribed by the U.P. Board of High School and Intermediate Education." />
+          <div className="grid grid-3" style={{ marginBottom: 46 }}>
+            <div className="card acc">
+              <div className="icon"><Icon name="book" /></div>
+              <h3>Foundation Years</h3>
+              <p>Classes 6 to 8 concentrate on language, numeracy and curiosity — with weekly activity-based learning.</p>
+            </div>
+            <div className="card acc">
+              <div className="icon"><Icon name="cap" /></div>
+              <h3>High School</h3>
+              <p>Classes 9 and 10 are prepared thoroughly for the board examination with monthly tests and remedial classes.</p>
+            </div>
+            <div className="card acc">
+              <div className="icon"><Icon name="award" /></div>
+              <h3>Intermediate</h3>
+              <p>Science, Commerce and Arts streams with practical work, project files and career counselling.</p>
+            </div>
+          </div>
+
+          <div className="form-card" style={{ padding: 0, overflow: "hidden" }}>
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: ".9rem" }}>
+                <thead>
+                  <tr style={{ background: "var(--maroon)", color: "#fff", textAlign: "left" }}>
+                    <th style={{ padding: "14px 18px", fontWeight: 600 }}>Class</th>
+                    <th style={{ padding: "14px 18px", fontWeight: 600 }}>Level</th>
+                    <th style={{ padding: "14px 18px", fontWeight: 600 }}>Subjects</th>
+                    <th style={{ padding: "14px 18px", fontWeight: 600 }}>Assessment</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r, i) => (
+                    <tr key={r[0]} style={{ borderBottom: "1px solid var(--line)", background: i % 2 ? "#fdfaf4" : "#fff" }}>
+                      <td style={{ padding: "14px 18px", fontWeight: 600 }}>{r[0]}</td>
+                      <td style={{ padding: "14px 18px", color: "var(--maroon)" }}>{r[1]}</td>
+                      <td style={{ padding: "14px 18px", color: "var(--muted)" }}>{r[2]}</td>
+                      <td style={{ padding: "14px 18px", color: "var(--muted)" }}>{r[3]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="wrap">
+          <div className="split">
+            <div>
+              <SectionHead eyebrow="Academic calendar" title="How the year is organised" />
+              <ul className="feature-list">
+                <li><span className="tick"><Icon name="calendar" /></span><div><strong>April – May</strong><span>New session begins, orientation and baseline tests.</span></div></li>
+                <li><span className="tick"><Icon name="calendar" /></span><div><strong>September – October</strong><span>Half-yearly examinations and parent–teacher meetings.</span></div></li>
+                <li><span className="tick"><Icon name="calendar" /></span><div><strong>December – January</strong><span>Pre-board examinations, revision and practicals.</span></div></li>
+                <li><span className="tick"><Icon name="calendar" /></span><div><strong>February – March</strong><span>U.P. Board examinations and result preparation.</span></div></li>
+              </ul>
+            </div>
+            <div className="split-img">
+              <img src="img/lab.jpg" alt="Science practical in progress" />
+              <div className="img-tag">Practicals &amp; projects<small>Physics · Chemistry · Biology</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </main>
+  );
+}
+
+/* =========================================================
+   FACILITIES
+   ========================================================= */
+function Facilities() {
+  return (
+    <main>
+      <PageHero crumb="Home / Facilities" title="Campus & Facilities"
+        text="Everything a student needs to learn comfortably, practise safely and grow beyond the textbook." />
+      <section className="section">
+        <div className="wrap">
+          <SectionHead center eyebrow="Infrastructure" title="Eight reasons families choose BDIC" />
+          <div className="grid grid-3">
+            {FACILITIES.map((f) => (
+              <div className="card" key={f.title}>
+                <div className="icon"><Icon name={f.icon} /></div>
+                <h3>{f.title}</h3>
+                <p>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="wrap">
+          <div className="split reverse">
+            <div className="split-img">
+              <img src="img/sports.jpg" alt="Students at the sports ground" />
+              <div className="img-tag">Annual sports meet<small>Inter-house competitions</small></div>
+            </div>
+            <div>
+              <SectionHead eyebrow="Beyond the classroom" title="Sports, culture and community"
+                text="Physical fitness and creative expression carry equal weight with academics at our college." />
+              <ul className="feature-list">
+                <li><span className="tick"><Icon name="trophy" /></span><div><strong>Inter-house meets</strong><span>Cricket, kabaddi, kho-kho, volleyball and athletics.</span></div></li>
+                <li><span className="tick"><Icon name="music" /></span><div><strong>Cultural festival</strong><span>Music, dance, debate and painting competitions each winter.</span></div></li>
+                <li><span className="tick"><Icon name="heart" /></span><div><strong>Community service</strong><span>Swachh Bharat drives, tree plantation and health camps.</span></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </main>
+  );
+}
+
+/* =========================================================
+   FACULTY
+   ========================================================= */
+function Faculty() {
+  return (
+    <main>
+      <PageHero crumb="Home / Faculty" title="Our Faculty"
+        text="A team of 48 teachers who know their students by name, and their weak chapters by heart." />
+      <section className="section">
+        <div className="wrap">
+          <SectionHead center eyebrow="Meet the team" title="Experienced, approachable, dedicated" />
+          <div className="grid grid-4">
+            {FACULTY.map((f) => (
+              <div className="faculty" key={f.name}>
+                <div className="avatar">{f.initials}</div>
+                <strong>{f.name}</strong>
+                <div className="role">{f.role}</div>
+                <div className="sub">{f.sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section alt">
+        <div className="wrap">
+          <div className="grid grid-3">
+            <div className="card"><div className="icon"><Icon name="users" /></div><h3>1 : 26</h3><p>Average teacher–student ratio across all sections, so no child is left behind.</p></div>
+            <div className="card"><div className="icon"><Icon name="clock" /></div><h3>Extra classes</h3><p>Morning and evening doubt-clearing sessions before board examinations.</p></div>
+            <div className="card"><div className="icon"><Icon name="shield" /></div><h3>Mentoring</h3><p>Each teacher mentors a small group of students through the academic year.</p></div>
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </main>
+  );
+}
+
+/* =========================================================
+   GALLERY
+   ========================================================= */
+function Gallery() {
+  const [active, setActive] = useState(null);
+  return (
+    <main>
+      <PageHero crumb="Home / Gallery" title="Photo Gallery"
+        text="Glimpses of daily life at Bhagwan Das Inter College — classrooms, laboratories, library and the playground." />
+      <section className="section">
+        <div className="wrap">
+          <div className="gallery">
+            {GALLERY.map((g, i) => (
+              <figure key={g.src + i} onClick={() => setActive(g)}>
+                <img src={g.src} alt={g.cap} loading="lazy" />
+                <figcaption>{g.cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {active && (
+        <div
+          onClick={() => setActive(null)}
+          style={{
+            position: "fixed", inset: 0, zIndex: 200, display: "grid", placeItems: "center",
+            background: "rgba(20,4,9,.9)", padding: 24, cursor: "zoom-out"
+          }}
+        >
+          <div style={{ maxWidth: 900, width: "100%" }}>
+            <img src={active.src} alt={active.cap} style={{ width: "100%", borderRadius: 16 }} />
+            <p style={{ color: "#fff", textAlign: "center", marginTop: 14, marginBottom: 0 }}>{active.cap}</p>
+          </div>
+        </div>
+      )}
+      <CtaBand />
+    </main>
+  );
+}
+
+/* =========================================================
+   NOTICES
+   ========================================================= */
+function Notices() {
+  return (
+    <main>
+      <PageHero crumb="Home / Notices" title="Notice Board"
+        text="Examination schedules, admission updates, scholarships and events — all in one place." />
+      <section className="section">
+        <div className="wrap">
+          <SectionHead eyebrow="Latest" title="Announcements"
+            text="Parents are requested to check the notice board regularly. Printed copies are also available at the college office." />
+          <div className="notice-list">
+            {NOTICES.map((n) => (
+              <div className="notice" key={n.title}>
+                <div className="notice-date"><strong>{n.day}</strong><span>{n.month}</span></div>
+                <div className="notice-body">
+                  <strong>{n.title}</strong>
+                  <span>{n.desc}</span>
+                </div>
+                <span className={"pill" + (n.isNew ? " new" : "")}>{n.isNew ? "New" : n.tag}</span>
+              </div>
+            ))}
+          </div>
+          <div className="form-card" style={{ marginTop: 34 }}>
+            <div className="eyebrow">Downloads</div>
+            <h3 style={{ color: "var(--maroon-dark)" }}>Important documents</h3>
+            <div className="grid grid-2" style={{ marginTop: 16 }}>
+              <div className="notice" style={{ cursor: "pointer" }}>
+                <div className="notice-date"><strong>PDF</strong><span>Form</span></div>
+                <div className="notice-body"><strong>Admission Form 2027–28</strong><span>Download and submit at the office</span></div>
+                <Icon name="download" />
+              </div>
+              <div className="notice" style={{ cursor: "pointer" }}>
+                <div className="notice-date"><strong>PDF</strong><span>Exam</span></div>
+                <div className="notice-body"><strong>Half-Yearly Time Table</strong><span>Classes 6 to 12</span></div>
+                <Icon name="download" />
+              </div>
+            </div>
+            <p className="form-note">Demo site — document links will be connected to real files.</p>
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </main>
+  );
+}
+
+/* =========================================================
+   ADMISSION
+   ========================================================= */
+function Admission() {
+  const empty = { student: "", father: "", cls: "", stream: "", dob: "", mobile: "", address: "" };
+  const [form, setForm] = useState(empty);
+  const [done, setDone] = useState(false);
+
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  const submit = (e) => {
+    e.preventDefault();
+    setDone(true);
+    window.scrollTo({ top: 260, behavior: "smooth" });
+  };
+
+  return (
+    <main>
+      <PageHero crumb="Home / Admission" title="Admission Enquiry 2027–28"
+        text="Fill in the form below and our office will contact you. You can also call or visit the college directly." />
+
+      <section className="section">
+        <div className="wrap">
+          <div className="split" style={{ alignItems: "start" }}>
+            <div className="form-card">
+              <h3 style={{ color: "var(--maroon-dark)", marginTop: 0 }}>Admission Enquiry Form</h3>
+              <p style={{ color: "var(--muted)", fontSize: ".9rem" }}>Fields marked with * are required.</p>
+
+              <form onSubmit={submit}>
+                <div className="form-grid">
+                  <div className="field">
+                    <label>Student's Name *</label>
+                    <input required value={form.student} onChange={set("student")} placeholder="Full name" />
+                  </div>
+                  <div className="field">
+                    <label>Father's / Guardian's Name *</label>
+                    <input required value={form.father} onChange={set("father")} placeholder="Full name" />
+                  </div>
+                  <div className="field">
+                    <label>Class Applying For *</label>
+                    <select required value={form.cls} onChange={set("cls")}>
+                      <option value="">Select class</option>
+                      {["6", "7", "8", "9", "10", "11", "12"].map((c) => (
+                        <option key={c} value={c}>Class {c}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label>Stream (for Class 11 &amp; 12)</label>
+                    <select value={form.stream} onChange={set("stream")}>
+                      <option value="">Not applicable</option>
+                      <option>Science</option>
+                      <option>Commerce</option>
+                      <option>Arts</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label>Date of Birth</label>
+                    <input type="date" value={form.dob} onChange={set("dob")} />
+                  </div>
+                  <div className="field">
+                    <label>Mobile Number *</label>
+                    <input required type="tel" pattern="[0-9]{10}" value={form.mobile} onChange={set("mobile")} placeholder="10-digit mobile" />
+                  </div>
+                  <div className="field full">
+                    <label>Address</label>
+                    <textarea value={form.address} onChange={set("address")} placeholder="Village / Mohalla, Raebareli" />
+                  </div>
+                </div>
+
+                <div style={{ marginTop: 22, display: "flex", gap: 12, flexWrap: "wrap" }}>
+                  <button className="btn btn-primary" type="submit">Submit Enquiry <Icon name="arrow" /></button>
+                  <a className="btn btn-outline" href="tel:+918953000895"><Icon name="phone" /> Call Office</a>
+                </div>
+
+                {done && (
+                  <div className="success">
+                    <Icon name="check" />
+                    <span>
+                      Thank you! Enquiry recorded for <strong>{form.student || "the student"}</strong>.
+                      Our office will contact you on {form.mobile || "your mobile number"}.
+                    </span>
+                  </div>
+                )}
+                <p className="form-note">This is a demo form. In the live website it will email the college office directly.</p>
+              </form>
+            </div>
+
+            <div>
+              <SectionHead eyebrow="Why apply" title="Admission at a glance" />
+              <ul className="feature-list">
+                <li><span className="tick"><Icon name="check" /></span><div><strong>Simple process</strong><span>Enquiry form → campus visit → document check → seat confirmed.</span></div></li>
+                <li><span className="tick"><Icon name="check" /></span><div><strong>Documents needed</strong><span>Birth certificate, previous marksheet, transfer certificate, Aadhaar copy and 3 photographs.</span></div></li>
+                <li><span className="tick"><Icon name="check" /></span><div><strong>Scholarships</strong><span>Guidance for U.P. government scholarship schemes for eligible students.</span></div></li>
+                <li><span className="tick"><Icon name="check" /></span><div><strong>Office timing</strong><span>Monday to Saturday, 9:00 AM to 3:00 PM.</span></div></li>
+              </ul>
+              <div className="info-card" style={{ background: "var(--maroon)", border: 0, color: "#fff" }}>
+                <div className="icon" style={{ background: "rgba(255,255,255,.15)", color: "#fff" }}><Icon name="phone" /></div>
+                <strong style={{ color: "#fff" }}>Admission Helpdesk</strong>
+                <p style={{ color: "rgba(255,255,255,.85)" }}>
+                  <a href="tel:+918953000895" style={{ color: "var(--gold-light)" }}>{COLLEGE.phone}</a><br />
+                  {COLLEGE.address}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+function Contact() {
+  const [msg, setMsg] = useState({ name: "", mobile: "", text: "" });
+  const [sent, setSent] = useState(false);
+
+  return (
+    <main>
+      <PageHero crumb="Home / Contact" title="Contact Us"
+        text="Visit, call or write to us — the college office is open Monday to Saturday, 9:00 AM to 3:00 PM." />
+
+      <section className="section">
+        <div className="wrap">
+          <div className="grid grid-4" style={{ marginBottom: 50 }}>
+            <div className="info-card">
+              <div className="icon"><Icon name="pin" /></div>
+              <strong>Address</strong>
+              <p>{COLLEGE.address}</p>
+            </div>
+            <div className="info-card">
+              <div className="icon"><Icon name="phone" /></div>
+              <strong>Phone</strong>
+              <a href="tel:+918953000895">{COLLEGE.phone}</a>
+            </div>
+            <div className="info-card">
+              <div className="icon"><Icon name="mail" /></div>
+              <strong>Email</strong>
+              <a href={"mailto:" + COLLEGE.email}>{COLLEGE.email}</a>
+            </div>
+            <div className="info-card">
+              <div className="icon"><Icon name="clock" /></div>
+              <strong>Office Hours</strong>
+              <p>Mon – Sat<br />9:00 AM – 3:00 PM</p>
+            </div>
+          </div>
+
+          <div className="split" style={{ alignItems: "start" }}>
+            <div className="form-card">
+              <h3 style={{ color: "var(--maroon-dark)", marginTop: 0 }}>Send us a message</h3>
+              <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+                <div className="form-grid">
+                  <div className="field">
+                    <label>Your Name *</label>
+                    <input required value={msg.name} onChange={(e) => setMsg({ ...msg, name: e.target.value })} placeholder="Full name" />
+                  </div>
+                  <div className="field">
+                    <label>Mobile Number *</label>
+                    <input required type="tel" pattern="[0-9]{10}" value={msg.mobile} onChange={(e) => setMsg({ ...msg, mobile: e.target.value })} placeholder="10-digit mobile" />
+                  </div>
+                  <div className="field full">
+                    <label>Message *</label>
+                    <textarea required value={msg.text} onChange={(e) => setMsg({ ...msg, text: e.target.value })} placeholder="How can we help you?" />
+                  </div>
+                </div>
+                <div style={{ marginTop: 22 }}>
+                  <button className="btn btn-primary" type="submit">Send Message <Icon name="arrow" /></button>
+                </div>
+                {sent && (
+                  <div className="success">
+                    <Icon name="check" /> Message received. We will get back to you shortly.
+                  </div>
+                )}
+                <p className="form-note">Demo form — no message is actually sent.</p>
+              </form>
+            </div>
+
+            <div>
+              <div className="map-box">
+                <div>
+                  <div className="pin"><Icon name="pin" /></div>
+                  <strong>Bhagwan Das Inter College</strong>
+                  <span>{COLLEGE.address}</span>
+                  <div style={{ marginTop: 18 }}>
+                    <a className="btn btn-outline" href="https://maps.google.com/?q=Bhagwan+Das+Inter+College+Raebareli" target="_blank" rel="noreferrer">
+                      Open in Google Maps <Icon name="arrow" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div className="info-card" style={{ marginTop: 18, background: "#fff" }}>
+                <strong>Getting here</strong>
+                <p>Well connected by road from Raebareli bus stand and railway station. School bus routes cover the main city areas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/* =========================================================
+   APP
+   ========================================================= */
+function App() {
+  const route = useRoute();
+  const pages = {
+    home: <Home />, about: <About />, academics: <Academics />, facilities: <Facilities />,
+    faculty: <Faculty />, gallery: <Gallery />, notices: <Notices />, admission: <Admission />, contact: <Contact />
+  };
+  return (
+    <>
+      <Topbar />
+      <NavBar route={route} />
+      <div key={route}>{pages[route] || <Home />}</div>
+      <Footer />
+      <Fab />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
